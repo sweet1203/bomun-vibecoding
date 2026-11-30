@@ -204,7 +204,7 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
       <ul class="checks">
         <li><input type="checkbox" id="c1"><label for="c1"><b>크롬 브라우저에서 구글 계정 로그인</b><span>학교 계정에서 Gemini가 막혀 있으면 개인 구글 계정으로 해 주세요.</span></label></li>
         <li><input type="checkbox" id="c2"><label for="c2"><b>Gemini 열기</b><span><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> · ChatGPT를 쓰셔도 괜찮아요 (<a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>)</span></label></li>
-        <li><input type="checkbox" id="c3"><label for="c3"><b>입력창에서 Canvas 찾아 두기</b><span>Gemini는 입력창의 도구에서 「Canvas」, ChatGPT는 「캔버스」를 골라요.</span></label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><b>입력창에서 Canvas 켜 두기</b><span>Gemini 입력창 왼쪽 <b>＋ → 도구 더보기 → Canvas</b>를 눌러요. 입력창에 「Canvas」 표시가 생기면 켜진 거예요. ChatGPT는 「캔버스」를 골라요.</span></label></li>
         <li><input type="checkbox" id="c4"><label for="c4"><b>만들고 싶은 것 한 줄 떠올리기</b><span>없어도 괜찮아요. 레시피 카드에서 골라 따라 만들면 돼요.</span></label></li>
       </ul>
     </div>
@@ -293,7 +293,7 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
     <p class="sub">먼저 만드는 법 4단계를 보고, 아래 프롬프트를 모두 함께 보내요. 학생 이름 없이 번호만 써서 개인정보 걱정이 없어요.</p>
     <h3 id="how">만드는 법 4단계</h3>
     <ol class="steps">
-      <li><div><b>Canvas를 켜고 프롬프트 붙여넣기</b><span>레시피 카드의 「프롬프트 복사」를 눌러 붙여넣고, 노란 [대괄호]만 내 상황으로 바꿔서 보내요.</span></div></li>
+      <li><div><b>Canvas를 켜고 프롬프트 붙여넣기</b><span>입력창 왼쪽 <b>＋ → 도구 더보기 → Canvas</b>를 켜요. 레시피 카드의 「프롬프트 복사」를 눌러 붙여넣고, 노란 [대괄호]만 내 상황으로 바꿔서 보내요.</span></div></li>
       <li><div><b>직접 눌러 보기</b><span>오른쪽 미리보기에서 버튼을 눌러 보고, 이상한 곳이나 더 있었으면 하는 기능을 찾아요.</span></div></li>
       <li><div><b>한 번에 하나씩 말로 고치기</b><span>「↻ 고쳐 보기」 문장을 누르면 복사돼요. 여러 개를 한꺼번에 시키면 엉키기 쉬워요.</span></div></li>
       <li><div><b>링크로 만들어 공유하기</b><span>코드를 index.html로 저장하고 Netlify에 끌어다 놓으면 누구나 여는 주소가 생겨요. 방법은 5번 「<a href="#netlify">링크로 공유하기</a>」에 있어요.</span></div></li>
@@ -374,7 +374,7 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
     <details>
       <summary>Canvas가 안 보여요</summary>
       <div>
-        <p>입력창 근처의 「도구」 메뉴 안에 있을 수 있어요. 학교(Workspace) 계정에서는 기능이 꺼져 있는 경우가 있어요.</p>
+        <p>입력창 왼쪽 <b>＋</b>를 누르고 맨 아래 <b>「도구 더보기」</b>에 마우스를 올리면 Canvas가 나와요. 그래도 없으면 학교(Workspace) 계정에서 기능이 꺼져 있는 경우예요.</p>
         <p>→ <b>개인 구글 계정</b>으로 다시 로그인하거나, <b>ChatGPT의 캔버스</b>를 써요.</p>
       </div>
     </details>
@@ -383,6 +383,19 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
       <div>
         <p>Canvas를 켜지 않고 보낸 경우예요. Canvas를 켠 뒤 이렇게 말해요.</p>
         <q class="say">방금 코드를 캔버스에서 미리보기로 보여 줘.</q>
+      </div>
+    </details>
+    <details>
+      <summary>「오류가 발생했습니다. 다시 시도해 주시겠어요?」가 나와요</summary>
+      <div>
+        <p>Gemini 쪽 일시적인 오류예요. 방금 보낸 문장을 <b>그대로 한 번 더</b> 보내면 대부분 풀려요.</p>
+      </div>
+    </details>
+    <details>
+      <summary>미리보기에 「문제가 발생했습니다」가 떠요</summary>
+      <div>
+        <p>고치는 과정에서 코드 일부가 빠진 경우가 많아요. 「오류 수정」 버튼으로 안 풀리면 <b>무엇을 눌렀을 때</b> 났는지 말로 알려 줘요.</p>
+        <q class="say">[결석생] 버튼을 누르면 '문제가 발생했습니다'가 떠. 오류를 찾아서 고쳐 줘.</q>
       </div>
     </details>
     <details>
