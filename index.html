@@ -114,6 +114,38 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
   .big-links, .tracks, .promises { grid-template-columns: minmax(0, 1fr); }
   .timeline li { grid-template-columns: 60px 1fr; }
 }
+.part { padding-top: 52px; }
+.part-head { display: flex; align-items: center; gap: 12px; }
+.part-head h2 { margin: 0; }
+.part-num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--card); display: grid; place-items: center; font-family: var(--font-display); font-size: 24px; }
+.part h3 { font-size: 19px; margin: 26px 0 10px; }
+q.say[data-done]::after { content: "  복사됐어요 ✓"; font-size: 13px; }
+.sub5 { padding-top: 10px; }
+.sub5 h3 { font-size: 19px; margin: 16px 0 6px; }
+a.tl { display: grid; grid-template-columns: 44px 1fr; gap: 14px; text-decoration: none; color: var(--ink); }
+a.tl:hover b, a.tl:focus-visible b { color: var(--accent); }
+.tl-body b { display: block; }
+.tl-body span { color: var(--muted); font-size: 15px; }
+.timeline li { display: block; }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.app { display: grid; gap: 2px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.app:hover, .app:focus-visible { border-color: var(--accent); outline: none; }
+.app-tag { font-size: 12px; font-weight: 700; color: var(--accent); }
+.app-url { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.mini { margin: 8px 0 0; padding-left: 20px; }
+.prompt { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: var(--accent-soft); }
+.prompt-head b { color: var(--accent); font-size: 14px; }
+.prompt pre { margin: 0; padding: 14px; white-space: pre-wrap; font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 8px; padding: 6px 14px; background: var(--accent); color: var(--card); cursor: pointer; }
+.five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.five div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 2px; min-width: 0; }
+.five span { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.five small { color: var(--muted); font-size: 13px; }
+@media (max-width: 720px) {
+  .apps { grid-template-columns: minmax(0, 1fr); }
+  .five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -122,12 +154,13 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
 <nav class="top" aria-label="목차">
   <div class="wrap">
     <a href="#ready">시작 전</a>
-    <a href="#flow">오늘의 흐름</a>
-    <a href="#how">만드는 법</a>
-    <a href="#tracks">트랙 고르기</a>
+    <a href="#flow">흐름</a>
+    <a href="#p1">1 웹앱 둘러보기</a>
+    <a href="#p2">2 바이브코딩 보기</a>
+    <a href="#p3">3 첫 앱 만들기</a>
+    <a href="#p4">4 내 트랙</a>
+    <a href="#p5">5 약속 · 공유</a>
     <a href="#stuck">막혔을 때</a>
-    <a href="#rules">약속</a>
-    <a href="#netlify">링크로 공유</a>
     <a href="#share">공유보드</a>
   </div>
 </nav>
@@ -154,7 +187,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
         <span>복사해서 바로 쓰는 프롬프트 · 고쳐 보기 문장</span>
         <span class="go">열기 →</span>
       </a>
-      <a class="big-link" href="#tracks">
+      <a class="big-link" href="#p4">
         <strong>완성 예시 3가지</strong>
         <span>자리 배치 · 모둠 대항 퀴즈쇼 · 출결 이상 확인기</span>
         <span class="go">보러 가기 ↓</span>
@@ -181,42 +214,114 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
 <section id="flow">
   <div class="wrap">
     <h2>오늘의 흐름</h2>
-    <p class="sub">처음 해 보셔도 따라오실 수 있게, 보고 → 같이 만들고 → 혼자 만드는 순서예요.</p>
+    <p class="sub">처음 해 보셔도 따라오실 수 있게, 보고 → 같이 만들고 → 혼자 만드는 순서예요. 누르면 그 부분으로 가요.</p>
     <div class="panel">
       <ol class="timeline">
-        <li><div class="time">1</div><div><b>강사가 만든 웹앱 둘러보기</b><span>수업과 업무에 실제로 쓰고 있는 사이트를 직접 열어 봐요.</span></div></li>
-        <li><div class="time">2</div><div><b>바이브코딩 보기</b><span>강사가 자리 배치 프로그램을 말로 만들고 고치는 모습을 보고, 동료 교사 사례도 둘러봐요.</span></div></li>
-        <li><div class="time">3</div><div><b>다 같이 첫 앱 완성</b><span>레시피 카드 「랜덤 모둠 편성 & 발표자 뽑기」를 모두 함께 만들어요.</span></div></li>
-        <li><div class="time">4</div><div><b>내 트랙 골라 만들기</b><span>수업 · 학급 · 업무 중 하나를 골라 만들고 세 번 이상 고쳐요.</span></div></li>
-        <li><div class="time">5</div><div><b>잘 쓰는 법 & 링크로 공유</b><span>개인정보와 AI 결과 확인 약속을 짚고, Netlify로 링크를 만들어 공유보드에 올려요.</span></div></li>
+        <li><a class="tl" href="#p1"><span class="time" aria-hidden="true">1</span><span class="tl-body"><b>강사가 만든 웹앱 둘러보기</b><span>수업과 업무에 실제로 쓰고 있는 사이트를 직접 열어 봐요.</span></span></a></li>
+        <li><a class="tl" href="#p2"><span class="time" aria-hidden="true">2</span><span class="tl-body"><b>바이브코딩 보기</b><span>강사가 자리 배치 프로그램을 말로 만들고 고치는 모습을 보고, 동료 교사 사례도 둘러봐요.</span></span></a></li>
+        <li><a class="tl" href="#p3"><span class="time" aria-hidden="true">3</span><span class="tl-body"><b>다 같이 첫 앱 완성</b><span>「랜덤 모둠 편성 &amp; 발표자 뽑기」를 모두 함께 만들어요.</span></span></a></li>
+        <li><a class="tl" href="#p4"><span class="time" aria-hidden="true">4</span><span class="tl-body"><b>내 트랙 골라 만들기</b><span>수업 · 학급 · 업무 중 하나를 골라 만들고 세 번 이상 고쳐요.</span></span></a></li>
+        <li><a class="tl" href="#p5"><span class="time" aria-hidden="true">5</span><span class="tl-body"><b>잘 쓰는 법 &amp; 링크로 공유</b><span>세 가지 약속을 짚고, Netlify로 링크를 만들어 공유보드에 올려요.</span></span></a></li>
       </ol>
     </div>
   </div>
 </section>
-
-<section id="how">
+<section id="p1" class="part">
   <div class="wrap">
-    <h2>만드는 법 4단계</h2>
-    <p class="sub">모든 레시피가 이 순서예요.</p>
+    <div class="part-head"><span class="part-num">1</span><h2>강사가 만든 웹앱 둘러보기</h2></div>
+    <p class="sub">7개월 동안 바이브코딩으로 만들어 지금 학교에서 쓰고 있는 사이트예요. 하나를 골라 직접 열어 보세요.</p>
+    <div class="apps">
+        <a class="app" href="https://2026-1-assessment.vercel.app" target="_blank" rel="noopener"><span class="app-tag">업무</span><b>수행평가 점수 조회</b><span class="app-url">2026-1-assessment.vercel.app</span></a>
+        <a class="app" href="https://daesung-s-lunch.vercel.app" target="_blank" rel="noopener"><span class="app-tag">업무</span><b>급식 메뉴</b><span class="app-url">daesung-s-lunch.vercel.app</span></a>
+        <a class="app" href="https://aiquiz26.vercel.app" target="_blank" rel="noopener"><span class="app-tag">교과</span><b>인공지능 기초 자료실</b><span class="app-url">aiquiz26.vercel.app</span></a>
+        <a class="app" href="https://informatics-inquiry-lessons.vercel.app" target="_blank" rel="noopener"><span class="app-tag">교과</span><b>정보 과제 연구 차시 자료</b><span class="app-url">informatics-inquiry-lessons.vercel.app</span></a>
+        <a class="app" href="https://python-bigdata.vercel.app" target="_blank" rel="noopener"><span class="app-tag">교과</span><b>파이썬 데이터 분석</b><span class="app-url">python-bigdata.vercel.app</span></a>
+        <a class="app" href="https://middle-school-science.vercel.app" target="_blank" rel="noopener"><span class="app-tag">수업</span><b>중3 과학 멀티 학습</b><span class="app-url">middle-school-science.vercel.app</span></a>
+        <a class="app" href="https://3-2assessment.vercel.app" target="_blank" rel="noopener"><span class="app-tag">수업</span><b>데이터 분석 수행평가</b><span class="app-url">3-2assessment.vercel.app</span></a>
+        <a class="app" href="https://algorithm-practice-one.vercel.app" target="_blank" rel="noopener"><span class="app-tag">수업</span><b>알고리즘 연습</b><span class="app-url">algorithm-practice-one.vercel.app</span></a>
+        <a class="app" href="https://orange3-ml-guide.vercel.app" target="_blank" rel="noopener"><span class="app-tag">수업</span><b>Orange3 기계학습 가이드</b><span class="app-url">orange3-ml-guide.vercel.app</span></a>
+    </div>
+    <p class="pending">오늘은 이보다 훨씬 쉬운 단계부터 시작해요.</p>
+  </div>
+</section>
+<section id="p2" class="part">
+  <div class="wrap">
+    <div class="part-head"><span class="part-num">2</span><h2>바이브코딩, 직접 보면 쉬워요</h2></div>
+    <p class="sub">코드 대신 「말」로 만드는 방식이에요. 만들고 싶은 것을 평소 말투로 설명하면 AI가 코드를 쓰고, 나는 써 보면서 다시 말로 고쳐요.</p>
+    <div class="panel">
+      <b>선생님이 하는 일은 딱 세 가지</b>
+      <ol class="mini">
+        <li>원하는 것을 구체적으로 설명하기</li>
+        <li>직접 눌러 보고 이상한 곳 찾기</li>
+        <li>한 번에 하나씩 고쳐 달라고 말하기</li>
+      </ol>
+    </div>
+    <h3>라이브 데모 · 우리 반 자리 배치 프로그램</h3>
+    <div class="prompt">
+      <div class="prompt-head"><b>강사가 보내는 프롬프트</b><button type="button" class="copy">복사</button></div>
+      <pre>우리 반 &#x27;자리 배치 프로그램&#x27;을 만들어 줘.
+- 교실 모양: [6열 × 5줄], 교탁은 화면 위쪽
+- 학생 번호 1~[28]번 사용 (이름 입력은 선택, 저장은 이 기기에만)
+- &#x27;랜덤 배치&#x27; 버튼으로 섞기
+- 조건: 앞자리에 고정할 번호 지정, 서로 떨어뜨릴 두 번호 지정, 지난번 짝과 겹치지 않게
+- 자리를 끌어서 직접 바꿀 수도 있게
+- 완성된 배치표를 크게 보여 주고 이미지로 저장하는 버튼
+- 하나의 HTML 파일로</pre>
+    </div>
+    <p class="pending" style="margin-top:8px">말로 두 번 고치기: 「분단 사이에 통로를 보여 줘」 → 「학생 쪽에서 본 방향으로 뒤집는 버튼을 넣어 줘」 · 완성본은 <a href="demo/seats.html" target="_blank" rel="noopener">예시: 자리 배치</a>에서 눌러 볼 수 있어요.</p>
+    <h3>좋은 요청문에는 다섯 가지가 들어가요</h3>
+    <div class="five">
+      <div><span>1</span><b>만들 것</b><small>한 줄로</small></div>
+      <div><span>2</span><b>누가 · 어디서</b><small>쓰는 사람과 장소</small></div>
+      <div><span>3</span><b>규칙 · 기능</b><small>한 줄에 하나씩</small></div>
+      <div><span>4</span><b>화면 모양</b><small>무엇을 크게 보여 줄지</small></div>
+      <div><span>5</span><b>"하나의 HTML 파일로"</b><small>빠지면 엉키는 약속</small></div>
+    </div>
+    <p class="pending">[대괄호] 부분만 내 상황에 맞게 바꾸면 돼요.</p>
+    <h3>동료 교사 사례 · 정보 교사가 아니어도 만들었어요</h3>
+    <div class="tracks">
+      <div class="track"><b>수학 · 그래프 개형</b><p class="pending" style="margin:6px 0 0">도함수 부호를 바꾸며 그래프 개형이 어떻게 변하는지 직접 확인</p></div>
+      <div class="track"><b>국어 · 논증 글쓰기</b><p class="pending" style="margin:6px 0 0">학생이 쓴 논증을 AI와 함께 점검하고 스스로 고쳐 쓰기</p></div>
+      <div class="track"><b>영어 · 수능 어휘</b><p class="pending" style="margin:6px 0 0">하루 40단어, 5지선다 퀴즈, 틀린 단어는 오답 노트로 다시 출제</p></div>
+    </div>
+  </div>
+</section>
+<section id="p3" class="part">
+  <div class="wrap">
+    <div class="part-head"><span class="part-num">3</span><h2>다 같이 첫 앱 만들기</h2></div>
+    <p class="sub">먼저 만드는 법 4단계를 보고, 아래 프롬프트를 모두 함께 보내요. 학생 이름 없이 번호만 써서 개인정보 걱정이 없어요.</p>
+    <h3 id="how">만드는 법 4단계</h3>
     <ol class="steps">
       <li><div><b>Canvas를 켜고 프롬프트 붙여넣기</b><span>레시피 카드의 「프롬프트 복사」를 눌러 붙여넣고, 노란 [대괄호]만 내 상황으로 바꿔서 보내요.</span></div></li>
       <li><div><b>직접 눌러 보기</b><span>오른쪽 미리보기에서 버튼을 눌러 보고, 이상한 곳이나 더 있었으면 하는 기능을 찾아요.</span></div></li>
       <li><div><b>한 번에 하나씩 말로 고치기</b><span>「↻ 고쳐 보기」 문장을 누르면 복사돼요. 여러 개를 한꺼번에 시키면 엉키기 쉬워요.</span></div></li>
-      <li><div><b>링크로 만들어 공유하기</b><span>코드를 index.html로 저장하고 Netlify에 끌어다 놓으면 누구나 여는 주소가 생겨요. 방법은 아래 「<a href="#netlify">링크로 공유하기</a>」에 있어요.</span></div></li>
+      <li><div><b>링크로 만들어 공유하기</b><span>코드를 index.html로 저장하고 Netlify에 끌어다 놓으면 누구나 여는 주소가 생겨요. 방법은 5번 「<a href="#netlify">링크로 공유하기</a>」에 있어요.</span></div></li>
     </ol>
+    <p class="pending" style="margin-top:10px">막히면 5번 아래 「<a href="#stuck">막혔을 때</a>」를 먼저 보세요.</p>
+    <h3>공통 실습 · 랜덤 모둠 편성 &amp; 발표자 뽑기</h3>
+    <div class="prompt">
+      <div class="prompt-head"><b>이대로 복사해서 보내세요</b><button type="button" class="copy">복사</button></div>
+      <pre>우리 반 수업에서 쓸 &#x27;랜덤 모둠 편성 &amp; 발표자 뽑기&#x27; 웹앱을 만들어 줘.
+- 학생 수를 숫자로 입력하면(예: [28]) 1번부터 번호를 자동으로 만들기 (이름은 쓰지 않음)
+- 모둠 수 또는 모둠당 인원을 고르면 랜덤으로 모둠을 나눠 카드로 보여 주기
+- &#x27;발표자 뽑기&#x27; 버튼을 누르면 번호가 룰렛처럼 돌다가 한 명에서 멈추기, 이미 뽑힌 번호는 빼기
+- 전자칠판에서 잘 보이게 글씨는 아주 크게, 밝고 산뜻한 색
+- 하나의 HTML 파일로, 인터넷 없이도 작동하게</pre>
+    </div>
     <div class="panel" style="margin-top:12px">
-      <b>내 아이디어로 만들 때</b>
-      <p style="margin:6px 0 0">무엇을 + 누가·어디서 쓰나 + 기능 3~5개 + 모양 + <b>"하나의 HTML 파일로"</b></p>
-      <p class="pending" style="margin:4px 0 0">예) 수업 끝 5분 복습용 OX 퀴즈를 전자칠판에 띄워 쓸 거야. 10문제, 정답 효과음, 점수. 글씨 아주 크게. 하나의 HTML 파일로.</p>
+      <b>모두 1개 완성! 다 만들었다면 하나 더 고쳐 보기</b>
+      <q class="say">결석한 번호를 빼고 뽑을 수 있게 해 줘</q>
+      <q class="say">뽑힐 때 효과음과 폭죽 효과를 넣어 줘</q>
+      <q class="say">모둠 이름을 동물 이름으로 붙여 줘</q>
     </div>
   </div>
 </section>
-
-<section id="tracks">
+<section id="p4" class="part">
   <div class="wrap">
-    <h2>트랙 고르기</h2>
-    <p class="sub">사전 설문에서 가장 많이 원하신 세 가지예요. 완성 예시를 먼저 눌러 보세요.</p>
-    <div class="tracks">
+    <div class="part-head"><span class="part-num">4</span><h2>내 트랙 골라 만들기</h2></div>
+    <p class="sub">사전 설문에서 가장 많이 원하신 세 가지예요. 하나를 골라 레시피 카드로 만들고, 세 번 이상 고쳐 보세요.</p>
+    <p><a href="recipes.html" target="_blank" rel="noopener"><b>레시피 카드 열기 →</b></a></p>
+    <div class="tracks" id="tracks">
       <div class="track">
         <span class="chip" style="color:var(--t-class)">수업 활동</span>
         <ul><li>단원 복습 퀴즈</li><li>모둠 대항 퀴즈쇼</li><li>교과 개념 시뮬레이션</li><li>단어 플래시카드</li></ul>
@@ -234,12 +339,35 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
       </div>
     </div>
     <p class="pending">출결 이상 확인기 예시는 「연습용 가짜 데이터로 보기」를 눌러 보세요. 가짜 엑셀 파일은 <a href="demo/sample-attendance.xlsx">여기서 받을 수 있어요</a>.</p>
+
+    <h3>내 아이디어로 만들 때 · 세 칸으로 나눠 보세요</h3>
+    <ol class="steps">
+      <li><div><b>입력 · 무엇을 넣나요?</b><span>예) 나이스에서 내려받은 출결 엑셀 : 번호, 날짜, 출결 구분, 사유, 증빙</span></div></li>
+      <li><div><b>처리 · 어떤 기준으로 고르나요?</b><span>예) 사유가 비어 있음 / 질병인데 증빙 미제출 / 3일 이상 연속 결석</span></div></li>
+      <li><div><b>결과 · 무엇을 보고 싶나요?</b><span>예) 확인할 기록만 빨간색으로 모아 보기 + 번호별 합계 표</span></div></li>
+    </ol>
+    <div class="panel" style="margin-top:12px">
+      <b>내 아이디어로 만들 때</b>
+      <p style="margin:6px 0 0">무엇을 + 누가·어디서 쓰나 + 기능 3~5개 + 모양 + <b>"하나의 HTML 파일로"</b></p>
+      <p class="pending" style="margin:4px 0 0">예) 수업 끝 5분 복습용 OX 퀴즈를 전자칠판에 띄워 쓸 거야. 10문제, 정답 효과음, 점수. 글씨 아주 크게. 하나의 HTML 파일로.</p>
+    </div>
   </div>
 </section>
-
-<section id="stuck">
+<section id="p5" class="part">
   <div class="wrap">
-    <h2>막혔을 때</h2>
+    <div class="part-head"><span class="part-num">5</span><h2>잘 쓰는 법 &amp; 링크로 공유</h2></div>
+    <p class="sub">세 가지 약속을 짚고, 내 앱을 주소로 만들어 공유보드에 올려요.</p>
+    <h3 id="rules">세 가지 약속</h3>
+    <div class="promises">
+      <div class="promise"><b>개인정보는 넣지 않기</b><span>이름·성적·출결 파일을 AI 채팅창에 올리지 않아요. 번호나 가짜 데이터로 만들고, 실제 파일은 완성된 도구에 내 컴퓨터에서 넣어요.</span></div>
+      <div class="promise"><b>결과는 직접 확인하기</b><span>AI가 만든 문제·해설·공식·계산은 그럴듯해도 틀릴 수 있어요. 학생에게 주기 전에 한 번씩 검산해요.</span></div>
+      <div class="promise"><b>판단은 교사가</b><span>채점·출결·생활지도의 최종 결정은 선생님이 해요. 도구는 확인할 것을 골라 주는 역할까지예요.</span></div>
+    </div>
+  </div>
+</section>
+<section id="stuck" class="sub5">
+  <div class="wrap">
+    <h3>막혔을 때</h3>
     <p class="sub">자주 막히는 순서대로예요. 그래도 안 되면 손을 들어 주세요.</p>
 
     <details>
@@ -300,21 +428,9 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
   </div>
 </section>
 
-<section id="rules">
+<section id="netlify" class="sub5">
   <div class="wrap">
-    <h2>세 가지 약속</h2>
-    <p class="sub">AI로 만든 도구를 학교에서 쓸 때 꼭 지켜 주세요.</p>
-    <div class="promises">
-      <div class="promise"><b>개인정보는 넣지 않기</b><span>이름·성적·출결 파일을 AI 채팅창에 올리지 않아요. 번호나 가짜 데이터로 만들고, 실제 파일은 완성된 도구에 내 컴퓨터에서 넣어요.</span></div>
-      <div class="promise"><b>결과는 직접 확인하기</b><span>AI가 만든 문제·해설·공식·계산은 그럴듯해도 틀릴 수 있어요. 학생에게 주기 전에 한 번씩 검산해요.</span></div>
-      <div class="promise"><b>판단은 교사가</b><span>채점·출결·생활지도의 최종 결정은 선생님이 해요. 도구는 확인할 것을 골라 주는 역할까지예요.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="netlify">
-  <div class="wrap">
-    <h2>링크로 공유하기 (Netlify)</h2>
+    <h3>링크로 공유하기 (Netlify)</h3>
     <p class="sub">내가 만든 앱을 학생·동료가 휴대폰으로 열 수 있는 주소로 만들어요. 무료예요. <a href="netlify-guide.html" target="_blank" rel="noopener">한 장짜리 안내문 보기</a> · <a href="netlify-guide.pdf" target="_blank" rel="noopener">PDF</a></p>
     <ol class="steps">
       <li><div><b>코드를 index.html로 저장</b><span>Canvas 코드를 전체 복사해 메모장에 붙여넣고, 이름 <b>index.html</b>, 파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>로 저장해요. Mac은 텍스트 편집기에서 <b>포맷 → 일반 텍스트로 만들기</b> 후 저장해요. 파일 이름이 모두 index.html이라 <b>앱마다 폴더를 하나씩</b> 만들어 그 안에 저장해요(예: 바탕화면 › 자리배치 › index.html).</span></div></li>
@@ -330,9 +446,9 @@ footer { color: var(--muted); font-size: 13px; padding-block: 40px 48px; }
   </div>
 </section>
 
-<section id="share">
+<section id="share" class="sub5">
   <div class="wrap">
-    <h2>공유보드</h2>
+    <h3>공유보드</h3>
     <p class="sub">완성한 앱의 주소와 한 줄 소개를 올리고, 다른 선생님 작품도 눌러 보세요.</p>
     <div class="big-links" id="shareLinks"></div>
   </div>
@@ -369,6 +485,19 @@ document.getElementById("shareLinks").innerHTML =
 document.querySelectorAll(".checks input").forEach(cb => {
   try { cb.checked = localStorage.getItem("bm-" + cb.id) === "1"; } catch (e) {}
   cb.addEventListener("change", () => { try { localStorage.setItem("bm-" + cb.id, cb.checked ? "1" : "0"); } catch (e) {} });
+});
+// 프롬프트 복사 버튼
+document.querySelectorAll(".prompt .copy").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const text = btn.closest(".prompt").querySelector("pre").innerText;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    btn.textContent = "복사됐어요 ✓"; setTimeout(() => btn.textContent = "복사", 1600);
+  });
+});
+document.querySelectorAll("q.say").forEach(q => {
+  q.style.cursor = "pointer"; q.title = "누르면 복사돼요";
+  q.addEventListener("click", () => { try { navigator.clipboard.writeText(q.innerText); q.dataset.done = "1"; setTimeout(() => delete q.dataset.done, 1200); } catch (e) {} });
 });
 </script>
 </body>
