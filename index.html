@@ -150,6 +150,19 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
   .apps { grid-template-columns: minmax(0, 1fr); }
   .five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.warnbox { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+.warnbox b:first-child { display: block; margin-bottom: 4px; }
+.keybox { background: var(--accent-soft); border-radius: 12px; padding: 16px; margin-bottom: 8px; }
+.keybox p { margin: 6px 0 0; }
+.tablewrap { overflow-x: auto; margin-top: 8px; }
+table.en { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--card); }
+table.en th, table.en td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.en th { background: var(--paper); }
+figure.shot { margin: 10px 0 0; }
+figure.shot img { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.steps li > div { min-width: 0; }
+.prompt.tall pre { max-height: 360px; overflow: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -166,7 +179,7 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
     <a href="#p5">5 약속 · 공유</a>
     <a href="#stuck">막혔을 때</a>
     <a href="#share">공유보드</a>
-    <a href="#gas">+ Apps Script</a>
+    <a href="#gas">+ 심화 Apps Script</a>
   </div>
 </nav>
 
@@ -424,7 +437,7 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
     <details>
       <summary>Netlify 주소를 열었더니 비밀번호를 물어봐요</summary>
       <div>
-        <p>로그인하지 않고 올리면 임시 비밀번호로 잠겨 있어요. <b>Google 계정으로 로그인해서 프로젝트를 내 것으로 가져오면(Claim)</b> 풀려요.</p>
+        <p>Claim 전에는 비밀번호(<code>My-Drop-Site</code>)로 잠겨 있고 <b>1시간 뒤 사라져요</b>. <b>Claim this site → Continue with Google</b>로 가입해서 내 것으로 가져오면 풀려요.</p>
         <p>가져온 뒤에도 잠겨 있으면 프로젝트가 비공개로 설정된 경우예요. 프로젝트 설정에서 공개로 바꾸고, 시크릿 창에서 다시 열어 확인해요.</p>
       </div>
     </details>
@@ -450,12 +463,26 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
 <section id="netlify" class="sub5">
   <div class="wrap">
     <h3>링크로 공유하기 (Netlify)</h3>
-    <p class="sub">내가 만든 앱을 학생·동료가 휴대폰으로 열 수 있는 주소로 만들어요. 무료예요. <a href="netlify-guide.html" target="_blank" rel="noopener">한 장짜리 안내문 보기</a> · <a href="netlify-guide.pdf" target="_blank" rel="noopener">PDF</a></p>
-    <ol class="steps">
-      <li><div><b>코드를 index.html로 저장</b><span>Canvas 코드를 전체 복사해 메모장에 붙여넣고, 이름 <b>index.html</b>, 파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>로 저장해요. Mac은 텍스트 편집기에서 <b>포맷 → 일반 텍스트로 만들기</b> 후 저장해요. 파일 이름이 모두 index.html이라 <b>앱마다 폴더를 하나씩</b> 만들어 그 안에 저장해요(예: 바탕화면 › 자리배치 › index.html).</span></div></li>
-      <li><div><b>Netlify Drop에 끌어다 놓기</b><span><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>을 열고 <b>index.html 파일</b>을 「Drop here」 상자에 끌어다 놓아요. 그림·파일이 여러 개인 앱은 그 파일들이 든 <b>폴더째</b> 놓아요. 몇 초 뒤 <code>○○.netlify.app</code> 주소가 생겨요.</span></div></li>
-      <li><div><b>구글로 로그인해서 내 것으로 만들기 (Claim)</b><span>프로젝트를 가져가라는 안내가 나오면 <b>Google 계정으로 로그인</b>해요. 로그인하지 않으면 주소가 잠기거나 나중에 사라질 수 있어요. 무료 플랜 그대로 쓰면 돼요.</span></div></li>
-      <li><div><b>시크릿 창에서 열어 보고, 공유보드에 올리기</b><span>로그인하지 않은 창에서도 열리는지 확인한 뒤, 주소와 한 줄 소개를 아래 공유보드에 올려요.</span></div></li>
+    <p class="sub">내가 만든 앱을 학생·동료가 휴대폰으로 열 수 있는 주소(<code>○○.netlify.app</code>)로 만들어요. 무료예요. <a href="netlify-guide.html" target="_blank" rel="noopener">한 장짜리 안내문</a> · <a href="netlify-guide.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <div class="warnbox"><b>⚠️ 바뀐 점 (2026년 12월 확인)</b> 끌어다 놓으면 주소는 바로 생기지만 <b>1시간 뒤에 사라지고</b>, 그동안에도 <b>비밀번호(<code>My-Drop-Site</code>)로 잠겨</b> 있어요. 계속 쓰려면 <b>Claim this site → Continue with Google</b>로 <b>회원가입</b>을 꼭 해야 해요. 가입이 부담되면 아래 <a href="#gas">+ Apps Script</a>로도 주소를 만들 수 있어요(가입 없음).</div>
+    <div class="panel" style="margin-top:12px">
+      <b>🌐 화면이 영어예요</b> <span class="pending">크롬에서 화면 아무 곳이나 <b>오른쪽 클릭 → 한국어로 번역</b>을 눌러도 돼요.</span>
+      <div class="tablewrap"><table class="en">
+        <tr><th>화면의 영어</th><th>뜻</th><th>할 일</th></tr>
+        <tr><td><b>Drop here</b></td><td>여기에 끌어다 놓기</td><td>index.html 파일(또는 폴더)을 상자에 끌어다 놓기</td></tr>
+        <tr><td>or choose a <b>file</b> / <b>folder</b></td><td>직접 고르기</td><td>끌기가 어려우면 file을 눌러 고르기</td></tr>
+        <tr><td>your project is <b>live</b></td><td>게시 완료</td><td>주소가 생겼어요</td></tr>
+        <tr><td>stays live for <b>an hour</b></td><td>1시간 뒤 사라져요</td><td>계속 쓰려면 Claim</td></tr>
+        <tr><td>protected with this <b>password</b></td><td>비밀번호로 잠겨 있어요</td><td>비밀번호 <code>My-Drop-Site</code></td></tr>
+        <tr><td><b>Claim this site</b> 59:48</td><td>내 것으로 가져오기 (남은 시간)</td><td>눌러서 가입</td></tr>
+        <tr><td><b>Continue with Google</b></td><td>구글 계정으로 계속</td><td>가입·로그인</td></tr>
+      </table></div>
+    </div>
+    <ol class="steps" style="margin-top:12px">
+      <li><div><b>코드를 index.html로 저장</b><span>Canvas 코드를 전체 복사해 메모장에 붙여넣고, 이름 <b>index.html</b>, 파일 형식 <b>모든 파일</b>, 인코딩 <b>UTF-8</b>로 저장해요. Mac은 텍스트 편집기에서 <b>포맷 → 일반 텍스트로 만들기</b> 후 저장해요. <b>앱마다 폴더를 하나씩</b> 만들어 그 안에 저장해요(예: 바탕화면 › 자리배치 › index.html).</span></div></li>
+      <li><div><b>Netlify Drop에 끌어다 놓기</b><span><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>을 열고 <b>index.html 파일</b>을 「Drop here」 상자에 끌어다 놓아요. 몇 초 뒤 주소가 생겨요.</span><figure class="shot"><img src="img/netlify/01_drop.jpg" alt="Netlify Drop 첫 화면 · Drop here 상자" loading="lazy"><figcaption>Netlify Drop 첫 화면 · Drop here 상자</figcaption></figure></div></li>
+      <li><div><b>Claim: 회원가입해서 내 것으로 만들기 (꼭!)</b><span>하늘색 <b>Claim this site</b>를 누르고(옆 숫자는 남은 시간), 가입 화면 맨 위 <b>Continue with Google</b>로 구글 계정을 골라요. 가입 중 영어 질문은 대충 고르고 넘어가도 되고, 요금제는 <b>무료(Free)</b> 그대로예요. 끝나면 잠금과 1시간 제한이 풀려요.</span><figure class="shot"><img src="img/netlify/02_live_claim.jpg" alt="올린 직후 화면 · Claim this site 버튼과 남은 시간" loading="lazy"><figcaption>올린 직후 화면 · Claim this site 버튼과 남은 시간</figcaption></figure><figure class="shot"><img src="img/netlify/03_signup.jpg" alt="Claim을 누르면 나오는 가입 화면 · Continue with Google" loading="lazy"><figcaption>Claim을 누르면 나오는 가입 화면 · Continue with Google</figcaption></figure></div></li>
+      <li><div><b>시크릿 창에서 열어 보고, 공유보드에 올리기</b><span>로그인하지 않은 창(<span class="kbd">Ctrl+Shift+N</span>)에서도 열리는지 확인한 뒤, 주소와 한 줄 소개를 아래 공유보드에 올려요. 아래처럼 비밀번호 화면이 나오면 아직 Claim을 안 한 거예요.</span><figure class="shot"><img src="img/netlify/04_password.jpg" alt="Claim 전 주소를 열면 나오는 비밀번호 화면" loading="lazy"><figcaption>Claim 전 주소를 열면 나오는 비밀번호 화면</figcaption></figure></div></li>
     </ol>
     <div class="panel" style="margin-top:12px">
       <b>고쳤을 때는?</b>
@@ -475,94 +502,281 @@ button.copy { font: inherit; font-size: 14px; font-weight: 700; border: 0; borde
 
 <section id="gas" class="part">
   <div class="wrap">
-    <div class="part-head"><span class="part-num">+</span><h2>더 나아가기 · 구글시트 + Apps Script</h2></div>
-    <p class="sub">지금까지 만든 앱은 화면만 있어서, 여러 사람이 입력한 내용을 한곳에 모을 수 없어요. <b>구글시트에 저장</b>하고 싶어지면 Apps Script로 만들어요. 무료이고, 학교 구글 계정이면 돼요.</p>
+    <div class="part-head"><span class="part-num">+</span><h2>심화 실습 · 구글시트에 저장하는 앱 (Apps Script)</h2></div>
+    <p class="sub">지금까지 만든 앱은 화면만 있어서 여러 사람이 입력한 내용을 모을 수 없어요. Apps Script를 쓰면 입력한 내용이 <b>구글시트에 한 줄씩 저장</b>돼요. 회원가입 없이 구글 계정만 있으면 되고, 앱 주소도 바로 생겨요.</p>
 
-    <div class="panel">
-      <b>어떻게 연결되나요?</b>
-      <p style="margin:6px 0 0">내 웹 화면(index.html) → <b>Apps Script</b>(Code.gs, 중간 다리) → <b>구글시트</b>에 한 줄씩 저장</p>
-      <p class="pending" style="margin:4px 0 0">이런 데 좋아요: 수업 질문 받기 · 과제 제출 확인 · 특별실·상담 예약 · 설문 결과 모아 보기 · 학급 출결/물품 체크</p>
+    <div class="keybox">
+      <b>🔑 핵심: 파일 두 개, 역할을 딱 나눠요</b>
+      <p>AI마다 Code.gs만 주기도 하고 index.html까지 주기도 해서 헷갈렸죠. 그래서 이렇게 정했어요.</p>
+      <div class="tablewrap"><table class="en">
+        <tr><th>파일</th><th>어떻게 만드나요?</th><th>하는 일</th></tr>
+        <tr><td><b>Code.gs</b></td><td>아래 <b>공통 코드를 그대로</b> 붙여넣기 (어떤 앱이든 똑같아요, 고치지 않아요)</td><td>시트에 저장 <code>addRow</code>, 불러오기 <code>getRows</code>, 화면 열기</td></tr>
+        <tr><td><b>index.html</b></td><td>Apps Script에서 <b>내가 직접 빈 파일을 만들고</b>, AI에게는 <b>이 파일 하나만</b> 받기</td><td>학생이 보는 화면</td></tr>
+        <tr><td>시트 「응답」 탭</td><td>자동으로 생겨요</td><td>첫 줄 제목도 자동. 손대지 않아요</td></tr>
+      </table></div>
+      <p class="pending" style="margin:8px 0 0">✅ 2026년 12월 3일 학교 구글 계정으로 아래 순서 그대로 실제 배포해 보고 확인했어요.</p>
     </div>
 
     <h3>1. 시트와 Apps Script 열기</h3>
     <ol class="steps">
-      <li><div><b>새 구글 시트 만들기</b><span>주소창에 <code>sheets.new</code>를 쳐요. 왼쪽 위 제목을 알아보기 쉽게 바꿔요 (예: <b>수업 질문</b>). 학교 계정으로 로그인했는지 오른쪽 위 프로필을 확인해요.</span></div></li>
-      <li><div><b>확장 프로그램 → Apps Script</b><span>시트 위 메뉴에서 눌러요. 새 탭에 코드 편집기가 열리고 <code>Code.gs</code> 파일이 하나 있어요.</span></div></li>
+      <li><div><b>새 구글 시트 만들기</b><span>주소창에 <code>sheets.new</code>. 왼쪽 위 「제목 없는 스프레드시트」를 눌러 <b>글자를 모두 지운 뒤</b> 새 이름을 써요(예: 수업 질문). 안 지우면 기존 글자 사이에 끼어 들어가요.</span></div></li>
+      <li><div><b>확장 프로그램 → Apps Script</b><span>새 탭에 편집기가 열려요. 안 열리면 주소창 오른쪽 <b>팝업 차단</b> 아이콘을 눌러 허용해요. 왼쪽 위 「제목 없는 프로젝트」를 눌러 프로젝트 이름도 바꿔요.</span></div></li>
     </ol>
 
-    <h3>2. Gemini에게 코드 받기</h3>
-    <p class="sub" style="margin:0 0 10px">이번에는 Canvas를 <b>켜지 않아도</b> 돼요. 코드 두 개(Code.gs, index.html)를 받아서 복사할 거예요.</p>
-    <div class="prompt">
-      <div class="prompt-head"><b>예시 · 수업 질문 받기</b><button type="button" class="copy">복사</button></div>
-      <pre>구글 시트와 연결되는 &#x27;수업 질문 받기&#x27; 웹 앱을 Google Apps Script로 만들어 줘.
-- 파일은 Code.gs와 index.html 두 개로, 각각 전체 코드를 따로 보여 줘
-- 학생은 휴대폰으로 열어 [번호(선택)]와 질문을 쓰고 &#x27;보내기&#x27;를 눌러
-- 보낸 내용은 이 시트의 &#x27;[질문]&#x27; 탭에 시각 · 번호 · 질문 순서로 한 줄씩 저장 (탭이 없으면 자동으로 만들기)
-- 화면 아래에 최근 질문 [10]개를 보여 주고, [30]초마다 새로 불러오기
-- 학생 이름·연락처는 받지 않기
-- Code.gs의 doGet은 HtmlService로 index.html을 보여 주고, 저장과 불러오기는 google.script.run으로
-- 휴대폰에서 잘 보이게 글씨 크게
-- 마지막에 붙여넣기 · 배포 순서를 처음 하는 사람도 알 수 있게 짧게 알려 줘</pre>
+    <h3>2. Code.gs: 공통 코드 그대로 붙여넣기</h3>
+    <p class="sub" style="margin:0 0 10px"><code>Code.gs</code> 안의 내용을 <b>모두 지우고</b> 아래를 통째로 붙여넣은 뒤 💾 저장(<span class="kbd">Ctrl+S</span>). 위쪽에 「Drive에 저장됨」이 나오면 끝이에요.</p>
+    <div class="prompt tall">
+      <div class="prompt-head"><b>공통 Code.gs (고치지 않아요)</b><button type="button" class="copy">복사</button></div>
+      <pre>/**
+ * 보문고 연수 · Apps Script 공통 Code.gs
+ * 이 파일은 그대로 붙여넣고 고치지 않아도 돼요.
+ * 화면(index.html)에서 아래 두 함수만 부르면 시트에 저장하고 불러올 수 있어요.
+ *   저장:     google.script.run.addRow({ 번호: &#x27;3&#x27;, 질문: &#x27;...&#x27; })
+ *   불러오기: google.script.run.withSuccessHandler(rows =&gt; ...).getRows(20)
+ */
+
+const SHEET_NAME = &#x27;응답&#x27;;        // 저장할 탭 이름 (없으면 자동으로 만들어요)
+const APP_TITLE  = &#x27;우리 반 앱&#x27;;   // 브라우저 탭에 보일 제목
+
+// 웹 앱 주소를 열면 index.html 화면을 보여 줘요.
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile(&#x27;index&#x27;)
+    .setTitle(APP_TITLE)
+    .addMetaTag(&#x27;viewport&#x27;, &#x27;width=device-width, initial-scale=1&#x27;);
+}
+
+// 화면에서 보낸 내용을 시트에 한 줄로 저장해요. 첫 줄(제목)은 자동으로 만들어요.
+function addRow(data) {
+  if (!data || typeof data !== &#x27;object&#x27;) throw new Error(&#x27;저장할 내용이 없어요.&#x27;);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);                       // 여러 명이 동시에 보내도 섞이지 않게
+  try {
+    const sheet = getSheet_();
+    let headers = sheet.getLastRow() &gt; 0
+      ? sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String)
+      : [];
+    if (headers.length === 0) {
+      headers = [&#x27;시각&#x27;];
+      sheet.getRange(1, 1).setValue(&#x27;시각&#x27;);
+    }
+    Object.keys(data).forEach(key =&gt; {        // 처음 보는 칸 이름은 오른쪽에 새 열로
+      if (headers.indexOf(key) === -1) {
+        headers.push(key);
+        sheet.getRange(1, headers.length).setValue(key);
+      }
+    });
+    const row = headers.map(h =&gt; h === &#x27;시각&#x27; ? new Date() : (data[h] === undefined ? &#x27;&#x27; : data[h]));
+    sheet.appendRow(row);
+    return true;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 시트 내용을 최근 것부터 n개 돌려줘요. 각 줄은 { 시각: &#x27;12-03 09:30&#x27;, 번호: &#x27;3&#x27;, ... } 모양이에요.
+function getRows(n) {
+  const sheet = getSheet_();
+  if (sheet.getLastRow() &lt; 2) return [];
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0].map(String);
+  return values.slice(1).reverse().slice(0, n || 50).map(r =&gt; {
+    const o = {};
+    headers.forEach((h, i) =&gt; {
+      o[h] = r[i] instanceof Date
+        ? Utilities.formatDate(r[i], &#x27;Asia/Seoul&#x27;, &#x27;MM-dd HH:mm&#x27;)
+        : r[i];
+    });
+    return o;
+  });
+}
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+}
+</pre>
     </div>
-    <p class="pending" style="margin-top:8px">[대괄호]만 바꾸거나, 첫 줄의 '수업 질문 받기'를 '과제 제출 확인', '특별실 예약'으로 바꿔 보세요. 넣을 칸(예: 날짜, 교시, 특별실)만 함께 적으면 돼요.</p>
+    <figure class="shot"><img src="img/gas/01_codegs.jpg" alt="Code.gs에 붙여넣고 저장한 모습" loading="lazy"><figcaption>Code.gs에 붙여넣고 저장한 모습</figcaption></figure>
 
-    <h3>3. 코드 붙여넣기</h3>
+    <h3>3. index.html: 빈 파일 직접 만들기</h3>
     <ol class="steps">
-      <li><div><b>Code.gs 붙여넣기</b><span>편집기의 <code>Code.gs</code> 안 내용을 <b>모두 지우고</b> Gemini가 준 Code.gs 코드를 붙여넣어요.</span></div></li>
-      <li><div><b>index.html 파일 만들기</b><span>왼쪽 「파일」 옆 <b>＋ → HTML</b>을 누르고 이름을 <b>index</b>로 써요 (.html은 자동으로 붙어요). 안 내용을 지우고 index.html 코드를 붙여넣어요.</span></div></li>
-      <li><div><b>저장</b><span>위쪽 💾 저장 아이콘(또는 <span class="kbd">Ctrl+S</span>)을 눌러요. 파일 이름 옆 빨간 점이 사라지면 저장된 거예요.</span></div></li>
+      <li><div><b>파일 옆 ＋ → HTML</b><span>이름 칸에 <b>index</b>만 쓰고 Enter (<code>.html</code>은 자동으로 붙어요. <code>Index</code>나 <code>index.html.html</code>이면 안 돼요). 안의 기본 코드는 다음 단계에서 통째로 바꿔요.</span><figure class="shot"><img src="img/gas/02_index_new.jpg" alt="index.html 파일을 만든 모습" loading="lazy"><figcaption>index.html 파일을 만든 모습</figcaption></figure></div></li>
     </ol>
 
-    <h3>4. 웹 앱으로 배포하기</h3>
-    <ol class="steps">
-      <li><div><b>오른쪽 위 파란 「배포」 → 새 배포</b><span>「유형 선택」 톱니바퀴 ⚙에서 <b>웹 앱</b>을 골라요.</span></div></li>
-      <li><div><b>실행 · 액세스 설정</b><span>다음 사용자 인증 정보로 실행: <b>나</b> · 액세스 권한: 학교 안에서만 쓰면 <b>(학교 도메인) 내 모든 사용자</b>, 학생 개인 계정도 열어야 하면 <b>모든 사용자</b>. 그다음 「배포」.</span></div></li>
-      <li><div><b>권한 승인</b><span>「액세스 승인」 → 내 계정 선택. 「Google에서 확인하지 않은 앱」이 나오면 <b>고급 → (프로젝트 이름)(으)로 이동(안전하지 않음)</b> → 허용. 내가 만든 코드라 괜찮아요.</span></div></li>
-      <li><div><b>웹 앱 URL 복사해서 열어 보기</b><span><code>https://script.google.com/macros/s/…/exec</code> 주소가 나와요. 새 탭에서 열어 하나 입력해 보고, 시트에 한 줄이 생기는지 확인해요. 이 주소를 학생에게 공유하면 돼요.</span></div></li>
-    </ol>
+    <h3>4. AI에게 index.html 하나만 받기</h3>
+    <p class="sub" style="margin:0 0 10px">Gemini·ChatGPT 어느 쪽이든 같아요. <b>Canvas는 켜지 않아도</b> 돼요. <b>[만들 앱]</b> 부분만 바꿔서 보내고, 받은 코드를 index.html에 <b>모두 지우고</b> 붙여넣은 뒤 저장해요.</p>
+    <div class="prompt ">
+      <div class="prompt-head"><b>index.html 요청 프롬프트</b><button type="button" class="copy">복사</button></div>
+      <pre>Google Apps Script 웹 앱에 넣을 index.html 파일 하나만 만들어 줘.
 
+[이미 있는 것 - 만들지 마]
+Code.gs는 이미 있어. 화면에서는 아래 두 함수만 부르면 돼.
+- 저장: google.script.run.withSuccessHandler(성공함수).withFailureHandler(실패함수).addRow({칸이름: 값, ...})
+  → 객체의 칸 이름이 시트 첫 줄 제목이 되고 한 줄로 저장돼. &#x27;시각&#x27; 칸은 자동으로 들어가.
+- 불러오기: google.script.run.withSuccessHandler(rows =&gt; ...).getRows(개수)
+  → 최근 것부터 [{시각: &#x27;12-03 09:30&#x27;, 칸이름: 값, ...}] 배열을 돌려줘.
+
+[만들 앱]
+- 앱 이름: 수업 질문 받기
+- 입력 칸: 번호(선택), 질문(필수, 여러 줄)
+- &#x27;보내기&#x27;를 누르면 addRow로 저장. 저장 중에는 버튼을 잠그고, 끝나면 &#x27;보냈어요!&#x27; 표시 후 칸 비우기
+- 화면 아래에 getRows(10)으로 최근 질문을 카드로 보여 주고, 30초마다 새로 불러오기
+- 휴대폰에서 잘 보이게 글씨 크게, 밝은 색
+
+[꼭 지킬 것]
+- 외부 라이브러리·CDN 없이, &lt;!DOCTYPE html&gt;부터 &lt;/html&gt;까지 index.html 전체 코드 하나만
+- Code.gs 코드, 긴 설명, 배포 방법은 쓰지 마</pre>
+    </div>
     <div class="panel" style="margin-top:12px">
-      <b>고쳤을 때는? (중요)</b>
-      <p style="margin:6px 0 0">코드를 고치고 저장만 하면 학생 화면은 <b>그대로</b>예요. <b>배포 → 배포 관리 → ✏️ 연필 → 버전: 새 버전 → 배포</b>를 눌러야 바뀌어요. 이렇게 하면 <b>주소는 그대로</b> 유지돼요.</p>
-      <p class="pending" style="margin:4px 0 0">「새 배포」를 다시 누르면 주소가 새로 생겨요. 학생에게 준 주소를 유지하려면 꼭 「배포 관리」로 고쳐요.</p>
+      <b>🤖 AI가 다르게 줬다면?</b>
+      <p style="margin:6px 0 0">• <b>Code.gs도 같이 줬어요</b> → 무시하고 index.html 부분만 써요. Code.gs는 2번 공통 코드 그대로!</p>
+      <p style="margin:4px 0 0">• <b>코드가 중간에 끊겼어요</b> → <q class="say" style="display:inline">index.html 전체 코드를 처음부터 끝까지 다시 줘.</q></p>
+      <p style="margin:4px 0 0">• <b>addRow·getRows 대신 다른 이름을 썼어요</b> → <q class="say" style="display:inline">Code.gs의 함수 이름은 addRow, getRows야. 그 이름으로 고쳐서 index.html 전체를 다시 줘.</q></p>
     </div>
+    <details style="margin-top:12px">
+      <summary>다른 앱으로 바꿔 보기: [만들 앱] 부분만 갈아 끼우기</summary>
+      <div>
+        <div class="prompt ">
+      <div class="prompt-head"><b>과제 제출 확인</b><button type="button" class="copy">복사</button></div>
+      <pre>[만들 앱]
+- 앱 이름: 과제 제출 확인
+- 입력 칸: 번호(필수, 1~30 고르기), 과제(목록에서 고르기: 보고서, 학습지, 포트폴리오), 한 줄 메모(선택)
+- &#x27;제출했어요&#x27;를 누르면 addRow로 저장, 끝나면 &#x27;확인됐어요!&#x27; 표시
+- 화면 아래에 getRows(300)으로 불러와서 과제별로 제출한 번호를 표로 보여 주고, 아직 안 낸 번호는 빨간색으로
+- 휴대폰에서 잘 보이게 글씨 크게</pre>
+    </div>
+        <div style="height:8px"></div>
+        <div class="prompt ">
+      <div class="prompt-head"><b>특별실 예약 (중복 예약 막기)</b><button type="button" class="copy">복사</button></div>
+      <pre>[만들 앱]
+- 앱 이름: 특별실 예약
+- 입력 칸: 날짜, 교시(1~7교시 고르기), 특별실(과학실, 컴퓨터실, 음악실 고르기), 신청 교사
+- &#x27;예약하기&#x27;를 누르기 전에 getRows(500)으로 같은 날짜·교시·특별실이 이미 있는지 확인해서, 있으면 &#x27;이미 예약됐어요&#x27;로 막기
+- 없으면 addRow로 저장하고 &#x27;예약됐어요!&#x27; 표시
+- 화면 아래에 이번 주 예약을 날짜·교시 표로 보여 주기</pre>
+    </div>
+        <div style="height:8px"></div>
+        <div class="prompt ">
+      <div class="prompt-head"><b>수업 마무리 출구 티켓</b><button type="button" class="copy">복사</button></div>
+      <pre>[만들 앱]
+- 앱 이름: 오늘 수업 한 줄 정리
+- 입력 칸: 번호(선택), 오늘 알게 된 것(한 줄), 아직 궁금한 것(한 줄), 이해도(1~5 별 고르기)
+- &#x27;보내기&#x27;를 누르면 addRow로 저장
+- 화면 아래에 getRows(100)으로 오늘 응답 수, 이해도 평균, 최근 &#x27;궁금한 것&#x27; 10개 보여 주기
+- 전자칠판에서도 잘 보이게 글씨 크게</pre>
+    </div>
+      </div>
+    </details>
+    <details>
+      <summary>먼저 연결만 확인하고 싶다면: 완성본 index.html (수업 질문 받기)</summary>
+      <div>
+        <p>AI 없이 이 코드를 index.html에 붙여넣으면 배포 후 바로 시험해 볼 수 있어요.</p>
+        <div class="prompt tall">
+      <div class="prompt-head"><b>완성본 index.html</b><button type="button" class="copy">복사</button></div>
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;base target=&quot;_top&quot;&gt;
+&lt;title&gt;수업 질문 받기&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; font-family: &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, sans-serif; background: #f3f7ff; color: #1b2440; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 28px; margin: 4px 0 16px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-bottom: 14px; }
+  label { display: block; font-weight: 700; margin: 10px 0 6px; font-size: 18px; }
+  input, textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; padding: 12px; border: 2px solid #c9d6f5; border-radius: 10px; }
+  textarea { min-height: 110px; }
+  button { margin-top: 14px; width: 100%; font: inherit; font-size: 20px; font-weight: 700; padding: 14px; border: 0; border-radius: 12px; background: #3563e9; color: #fff; }
+  button:disabled { background: #9db1ec; }
+  #msg { margin-top: 10px; font-weight: 700; min-height: 1.4em; }
+  .q { border-left: 5px solid #3563e9; }
+  .meta { color: #6b7699; font-size: 14px; margin-bottom: 4px; }
+  .text { font-size: 18px; white-space: pre-wrap; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;h1&gt;🙋 수업 질문 받기&lt;/h1&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;label for=&quot;num&quot;&gt;번호 (선택)&lt;/label&gt;
+    &lt;input id=&quot;num&quot; inputmode=&quot;numeric&quot; placeholder=&quot;예) 12&quot;&gt;
+    &lt;label for=&quot;q&quot;&gt;질문&lt;/label&gt;
+    &lt;textarea id=&quot;q&quot; placeholder=&quot;궁금한 점을 적어 주세요&quot;&gt;&lt;/textarea&gt;
+    &lt;button id=&quot;send&quot;&gt;보내기&lt;/button&gt;
+    &lt;div id=&quot;msg&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h2&gt;최근 질문&lt;/h2&gt;
+  &lt;div id=&quot;list&quot;&gt;&lt;div class=&quot;card&quot;&gt;불러오는 중…&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  const $ = id =&gt; document.getElementById(id);
+  const esc = s =&gt; String(s ?? &#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;]/g, c =&gt; ({ &#x27;&amp;&#x27;: &#x27;&amp;amp;&#x27;, &#x27;&lt;&#x27;: &#x27;&amp;lt;&#x27;, &#x27;&gt;&#x27;: &#x27;&amp;gt;&#x27;, &#x27;&quot;&#x27;: &#x27;&amp;quot;&#x27; }[c]));
+
+  $(&#x27;send&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+    const 질문 = $(&#x27;q&#x27;).value.trim();
+    if (!질문) { $(&#x27;msg&#x27;).textContent = &#x27;질문을 적어 주세요.&#x27;; return; }
+    $(&#x27;send&#x27;).disabled = true; $(&#x27;msg&#x27;).textContent = &#x27;보내는 중…&#x27;;
+    google.script.run
+      .withSuccessHandler(() =&gt; {
+        $(&#x27;msg&#x27;).textContent = &#x27;보냈어요! 🎉&#x27;; $(&#x27;q&#x27;).value = &#x27;&#x27;; $(&#x27;num&#x27;).value = &#x27;&#x27;;
+        $(&#x27;send&#x27;).disabled = false; load();
+      })
+      .withFailureHandler(err =&gt; { $(&#x27;msg&#x27;).textContent = &#x27;저장하지 못했어요: &#x27; + err.message; $(&#x27;send&#x27;).disabled = false; })
+      .addRow({ 번호: $(&#x27;num&#x27;).value.trim(), 질문 });
+  });
+
+  function load() {
+    google.script.run
+      .withSuccessHandler(rows =&gt; {
+        $(&#x27;list&#x27;).innerHTML = rows.length
+          ? rows.map(r =&gt; `&lt;div class=&quot;card q&quot;&gt;&lt;div class=&quot;meta&quot;&gt;${esc(r.시각)}${r.번호 ? &#x27; · &#x27; + esc(r.번호) + &#x27;번&#x27; : &#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;text&quot;&gt;${esc(r.질문)}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;)
+          : &#x27;&lt;div class=&quot;card&quot;&gt;아직 질문이 없어요.&lt;/div&gt;&#x27;;
+      })
+      .withFailureHandler(err =&gt; { $(&#x27;list&#x27;).innerHTML = &#x27;&lt;div class=&quot;card&quot;&gt;불러오지 못했어요: &#x27; + esc(err.message) + &#x27;&lt;/div&gt;&#x27;; })
+      .getRows(10);
+  }
+  load();
+  setInterval(load, 30000);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+    </div>
+      </div>
+    </details>
+
+    <h3>5. 웹 앱으로 배포하기</h3>
+    <ol class="steps">
+      <li><div><b>오른쪽 위 파란 「배포」 → 새 배포</b><span>「유형 선택」 옆 톱니바퀴 ⚙ → <b>웹 앱</b>.</span></div></li>
+      <li><div><b>실행: 나 · 액세스 권한이 있는 사용자 고르기 → 배포</b><span>처음에는 「나만」으로 되어 있어요. 아래 표를 보고 골라요.</span>
+        <div class="tablewrap"><table class="en">
+          <tr><th>선택지</th><th>누가 열 수 있나요?</th><th>이럴 때</th></tr>
+          <tr><td>나만</td><td>나 혼자</td><td>혼자 시험할 때</td></tr>
+          <tr><td>○○고등학교의 모든 사용자</td><td>학교 계정으로 로그인한 사람</td><td><b>동료 교사용 (추천)</b>, 학생도 학교 계정이 있으면</td></tr>
+          <tr><td>Google 계정이 있는 모든 사용자</td><td>구글 로그인만 하면 누구나</td><td>학생이 개인 구글 계정으로 열 때</td></tr>
+          <tr><td>모든 사용자</td><td>로그인 없이 주소만 알면 누구나</td><td>가장 열려 있어요. 꼭 필요할 때만</td></tr>
+        </table></div><figure class="shot"><img src="img/gas/03_deploy_access.jpg" alt="새 배포 · 액세스 권한 선택지 4개" loading="lazy"><figcaption>새 배포 · 액세스 권한 선택지 4개</figcaption></figure></div></li>
+      <li><div><b>액세스 승인 → 내 계정 → 고급 → (프로젝트 이름)(으)로 이동 → 허용</b><span>「Google에서 확인하지 않은 앱」은 내가 만든 코드라 나오는 정상 화면이에요. 승인 창은 <b>팝업</b>이라 안 뜨면 팝업 차단을 허용해요.</span></div></li>
+      <li><div><b>웹 앱 URL 복사해서 열기</b><span>학교 계정이면 <code>https://script.google.com/a/macros/학교도메인/s/…/exec</code> 모양이에요. 나중에 다시 찾을 때는 <b>배포 → 배포 관리</b>에서 복사해요.</span><figure class="shot"><img src="img/gas/04_manage_url.jpg" alt="배포 관리 · 웹 앱 URL과 복사 버튼" loading="lazy"><figcaption>배포 관리 · 웹 앱 URL과 복사 버튼</figcaption></figure></div></li>
+      <li><div><b>하나 보내 보고 시트 확인</b><span>「보냈어요!」와 함께 목록에 나오고, 시트에 <b>「응답」 탭</b>이 생겨 시각·번호·질문이 한 줄 저장되면 성공!</span><figure class="shot"><img src="img/gas/05_webapp_result.jpg" alt="웹 앱에서 질문을 보낸 결과" loading="lazy"><figcaption>웹 앱에서 질문을 보낸 결과</figcaption></figure><figure class="shot"><img src="img/gas/06_sheet_row.jpg" alt="시트에 자동으로 생긴 「응답」 탭과 저장된 한 줄" loading="lazy"><figcaption>시트에 자동으로 생긴 「응답」 탭과 저장된 한 줄</figcaption></figure></div></li>
+    </ol>
+
+    <div class="warnbox" style="margin-top:12px"><b>🔁 고쳤을 때 (중요)</b> 저장만 하면 학생 화면은 <b>그대로</b>예요. <b>배포 → 배포 관리 → ✏️ 연필 → 버전: 새 버전 → 배포</b>를 눌러야 바뀌고, 이렇게 하면 <b>주소도 그대로</b>예요. 「새 배포」를 다시 누르면 주소가 새로 생겨요. 화면만 바꾸려면 AI에게 「이 index.html에서 ○○를 바꿔 줘. 전체 코드를 다시 줘」라고 하고 index.html만 갈아 끼워요.</div>
 
     <h3>Apps Script에서 막혔을 때</h3>
-    <details>
-      <summary>「Google에서 확인하지 않은 앱」 경고가 나와요</summary>
-      <div><p>내가 만든 스크립트라 나오는 정상 화면이에요. 왼쪽 아래 <b>고급</b> → <b>(프로젝트 이름)(으)로 이동</b> → <b>허용</b>을 눌러요. 학교 계정에서 아예 막혀 있으면 정보부(관리자)에 문의해요.</p></div>
-    </details>
-    <details>
-      <summary>웹 앱 주소를 열었더니 오류가 나요 (doGet, index를 찾을 수 없음)</summary>
-      <div>
-        <p>HTML 파일 이름이 <b>index</b>인지(Index, index.html.html 아님), 두 파일 모두 <b>저장</b>했는지 확인해요. 그래도 안 되면 오류 문장을 그대로 복사해서 Gemini에 보내요.</p>
-        <q class="say">웹 앱을 열면 이런 오류가 나와: [오류 문장 붙여넣기]. Code.gs와 index.html을 고쳐서 전체 코드를 다시 줘.</q>
-      </div>
-    </details>
-    <details>
-      <summary>보내기를 눌러도 시트에 안 들어가요</summary>
-      <div>
-        <p>편집기 왼쪽 <b>실행(≡ 실행 기록)</b>에서 빨간 오류가 있는지 봐요. 오류 문장을 Gemini에 그대로 알려 주면 고쳐 줘요.</p>
-        <q class="say">보내기를 눌러도 시트에 저장이 안 돼. 실행 기록 오류는 이거야: [오류 문장]. 고쳐서 전체 코드를 다시 줘.</q>
-      </div>
-    </details>
-    <details>
-      <summary>고쳤는데 화면이 그대로예요</summary>
-      <div><p><b>배포 관리 → ✏️ → 새 버전 → 배포</b>를 했는지 확인해요. 그다음 웹 앱 탭을 새로고침해요.</p></div>
-    </details>
-    <details>
-      <summary>▷ 실행을 눌렀더니 오류가 나요</summary>
-      <div><p>웹 앱은 <b>▷ 실행</b> 버튼으로 시험하는 게 아니에요. 위쪽 함수 선택이 doGet, onOpen 등이면 오류가 날 수 있어요. 배포한 <b>웹 앱 URL</b>을 열어서 확인해요.</p></div>
-    </details>
-    <details>
-      <summary>학생이 열면 「권한이 없습니다」가 나와요</summary>
-      <div><p>액세스 권한이 「나만」 또는 「학교 도메인 내」로 되어 있는 경우예요. 학생이 개인 계정으로 연다면 배포 관리에서 액세스를 <b>모든 사용자</b>로 바꾸고 새 버전으로 배포해요.</p></div>
-    </details>
+    <details><summary>「Google에서 확인하지 않은 앱」 경고가 나와요</summary><div><p>내가 만든 스크립트라 나오는 정상 화면이에요. 왼쪽 아래 <b>고급 → (프로젝트 이름)(으)로 이동 → 허용</b>. 학교 계정에서 아예 막혀 있으면 개인 구글 계정으로 시트를 만들어 실습해요.</p></div></details>
+    <details><summary>「액세스 승인」이나 「확장 프로그램 → Apps Script」를 눌러도 창이 안 떠요</summary><div><p>브라우저가 <b>팝업</b>을 막은 경우예요. 주소창 오른쪽 팝업 차단 아이콘 → 허용 후 다시 눌러요.</p></div></details>
+    <details><summary>웹 앱을 열면 index를 찾을 수 없다는 오류가 나요</summary><div><p>HTML 파일 이름이 정확히 <b>index</b>인지, 두 파일 모두 <b>저장</b>했는지 확인해요.</p></div></details>
+    <details><summary>보내기를 눌러도 시트에 안 들어가요 / 목록이 비어 있어요</summary><div><p>index.html이 <code>addRow</code>로 저장하고 <code>getRows</code>로 불러오는지, 칸 이름이 같은지 확인해요. 아니면 이렇게 말해요.</p><q class="say">Code.gs의 함수 이름은 addRow, getRows야. 그 이름으로 고쳐서 index.html 전체를 다시 줘.</q></div></details>
+    <details><summary>▷ 실행을 눌렀더니 오류가 나요</summary><div><p>웹 앱은 ▷ 실행으로 시험하지 않아요. 배포한 <b>웹 앱 URL</b>을 열어서 확인해요.</p></div></details>
+    <details><summary>고쳤는데 화면이 그대로예요</summary><div><p><b>배포 관리 → ✏️ → 새 버전 → 배포</b>를 했는지 확인하고 새로고침해요.</p></div></details>
+    <details><summary>학생이 열면 「권한이 없습니다」가 나와요</summary><div><p>학생이 개인 계정이면 배포 관리에서 액세스를 <b>Google 계정이 있는 모든 사용자</b>(또는 모든 사용자)로 바꾸고 새 버전으로 배포해요.</p></div></details>
 
     <div class="promises" style="margin-top:14px">
       <div class="promise"><b>시트는 학교 계정에</b><span>입력 내용이 쌓이는 곳이에요. 개인 계정보다 학교 계정 드라이브에 만들어요.</span></div>
-      <div class="promise"><b>꼭 필요한 것만 받기</b><span>이름·연락처·성적처럼 민감한 정보는 받지 않거나 최소로. 번호나 익명으로 충분한지 먼저 생각해요.</span></div>
-      <div class="promise"><b>주소 공유 범위 확인</b><span>「모든 사용자」로 배포한 주소는 아는 사람 누구나 열 수 있어요. 시트 자체는 공유하지 않아요.</span></div>
+      <div class="promise"><b>꼭 필요한 것만 받기</b><span>이름·연락처·성적은 받지 않거나 최소로. 번호나 익명으로 충분한지 먼저 생각해요.</span></div>
+      <div class="promise"><b>공유 범위 확인</b><span>「모든 사용자」로 배포한 주소는 누구나 열 수 있어요. 시트 파일 자체는 공유하지 않아요.</span></div>
     </div>
   </div>
 </section>
